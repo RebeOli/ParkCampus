@@ -340,7 +340,7 @@ INSERT INTO utente (nome, cognome, email, password_hash, ruolo, corso_studio, id
  ('Elisa','Verdi','elisa.verdi@studio.unibo.it','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','studente','Psicologia',3),
  ('Alessandro','Neri','alessandro.neri@unibo.it','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','gestore',NULL,1),
  ('Marco','Gialli','marco.gialli@studio.unibo.it','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','studente','Architettura',3),
- ('Paolo','Riva','paolo.riva@studio.unibo.it','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','studente','Ingegneria e Scienze Informatiche',4);
+ ('Claudio','Riva','claudio.riva@studio.unibo.it','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','studente','Ingegneria e Scienze Informatiche',4);
 
 INSERT INTO veicolo (id_utente, targa) VALUES
  (1,'GA123BC'),
@@ -349,10 +349,10 @@ INSERT INTO veicolo (id_utente, targa) VALUES
  (6,'LM789NO');
 
 INSERT INTO zona (nome, descrizione, capienza_indicativa) VALUES
- ('Zona 1','Ingresso nord, vicino alle aule',120),
- ('Zona 2','Lato biblioteca',80),
- ('Zona 3','Lato mensa',100),
- ('Zona 4','Parcheggio sud, più distante',150);
+ ('Zona 1','Zona lato Nord',35),
+ ('Zona 2','Zona lato Est',35),
+ ('Zona 3','Zona lato Ovest',35),
+ ('Zona 4','Zona lato Sud',35);
 
 CALL rigenera_demo();
 
