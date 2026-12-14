@@ -26,7 +26,7 @@ CREATE TABLE localita (
     nome          VARCHAR(80)  NOT NULL,
     provincia     CHAR(2)      NOT NULL,
     UNIQUE (nome, provincia)
-) ENGINE=InnoDB;
+);
 
 -- Studenti e gestori. Solo email istituzionali (fiducia: scenario 3).
 CREATE TABLE utente (
@@ -43,7 +43,7 @@ CREATE TABLE utente (
     CONSTRAINT fk_utente_localita FOREIGN KEY (id_localita)
         REFERENCES localita(id_localita) ON DELETE SET NULL,
     CONSTRAINT chk_email_unibo CHECK (email LIKE '%@studio.unibo.it' OR email LIKE '%@unibo.it')
-) ENGINE=InnoDB;
+);
 
 -- Un utente può registrare più auto. La targa serve a recapitare la
 -- segnalazione di blocco al proprietario SENZA mostrarne nome o contatti.
@@ -53,7 +53,7 @@ CREATE TABLE veicolo (
     targa        VARCHAR(10) NOT NULL UNIQUE,            -- es. AB123CD
     CONSTRAINT fk_veicolo_utente FOREIGN KEY (id_utente)
         REFERENCES utente(id_utente) ON DELETE CASCADE
-) ENGINE=InnoDB;
+);
 
 -- ---------------------------------------------------------------------
 --  2. PARCHEGGIO: ZONE, SEGNALAZIONI DI STATO, SOSTE
@@ -65,7 +65,7 @@ CREATE TABLE zona (
     descrizione          VARCHAR(255) NULL,
     capienza_indicativa  SMALLINT UNSIGNED NULL,         -- stima: l'app non conta i posti
     stato                ENUM('aperta','chiusa') NOT NULL DEFAULT 'aperta'
-) ENGINE=InnoDB;
+);
 
 -- Segnalazioni "crowd" sullo stato di una zona (scenario 1).
 -- Lo stato mostrato = media pesata delle segnalazioni degli ultimi 30
@@ -79,7 +79,7 @@ CREATE TABLE aggiornamento_zona (
     CONSTRAINT fk_agg_zona   FOREIGN KEY (id_zona)   REFERENCES zona(id_zona)     ON DELETE CASCADE,
     CONSTRAINT fk_agg_utente FOREIGN KEY (id_utente) REFERENCES utente(id_utente) ON DELETE CASCADE,
     INDEX idx_agg_zona_data (id_zona, creato_il)
-) ENGINE=InnoDB;
+);
 
 -- "Ho parcheggiato in Zona 2, penso di uscire alle 14" (schermata
 -- Parcheggia ora). Il form inserisce una sosta e un aggiornamento_zona.
@@ -97,7 +97,7 @@ CREATE TABLE sosta (
     CONSTRAINT chk_sosta_date  CHECK (uscita_prevista IS NULL OR uscita_prevista > inizio),
     INDEX idx_sosta_zona_attiva (id_zona, fine, uscita_prevista),
     INDEX idx_sosta_utente (id_utente, fine)
-) ENGINE=InnoDB;
+);
 
 -- ---------------------------------------------------------------------
 --  3. SEGNALAZIONI DI BLOCCO (scenari 2 e 4)
@@ -131,7 +131,7 @@ CREATE TABLE segnalazione_blocco (
     CONSTRAINT fk_segn_gestore    FOREIGN KEY (id_gestore)    REFERENCES utente(id_utente)   ON DELETE SET NULL,
     INDEX idx_segn_segnalante (id_segnalante, creata_il),
     INDEX idx_segn_stato (stato, creata_il)
-) ENGINE=InnoDB;
+);
 
 -- ---------------------------------------------------------------------
 --  4. AVVISI DEL GESTORE (scenari 2 e 4)
@@ -150,7 +150,7 @@ CREATE TABLE avviso (
     CONSTRAINT fk_avviso_gestore FOREIGN KEY (id_gestore) REFERENCES utente(id_utente),
     CONSTRAINT chk_avviso_date CHECK (valido_al > valido_dal),
     INDEX idx_avviso_validita (valido_dal, valido_al)
-) ENGINE=InnoDB;
+);
 
 -- Zone coinvolte da un avviso (N:M): es. lavori nella Zona 1 e 2.
 -- Per una chiusura immediata il gestore usa invece zona.stato = 'chiusa'.
@@ -160,7 +160,7 @@ CREATE TABLE avviso_zona (
     PRIMARY KEY (id_avviso, id_zona),
     CONSTRAINT fk_az_avviso FOREIGN KEY (id_avviso) REFERENCES avviso(id_avviso) ON DELETE CASCADE,
     CONSTRAINT fk_az_zona   FOREIGN KEY (id_zona)   REFERENCES zona(id_zona)     ON DELETE CASCADE
-) ENGINE=InnoDB;
+);
 
 -- ---------------------------------------------------------------------
 --  5. BACHECA DEI PASSAGGI (scenario 3)
@@ -184,7 +184,7 @@ CREATE TABLE passaggio (
     CONSTRAINT chk_posti CHECK (posti_liberi BETWEEN 1 AND 8),
     INDEX idx_pass_ricerca (id_localita, direzione, data_ora),
     INDEX idx_pass_autista (id_autista, data_ora)
-) ENGINE=InnoDB;
+);
 
 -- "Mi interessa": l'autista vede nome ed email istituzionale degli
 -- interessati; gli altri utenti non vedono chi è interessato.
@@ -195,7 +195,7 @@ CREATE TABLE interesse_passaggio (
     PRIMARY KEY (id_passaggio, id_utente),
     CONSTRAINT fk_int_passaggio FOREIGN KEY (id_passaggio) REFERENCES passaggio(id_passaggio) ON DELETE CASCADE,
     CONSTRAINT fk_int_utente    FOREIGN KEY (id_utente)    REFERENCES utente(id_utente)       ON DELETE CASCADE
-) ENGINE=InnoDB;
+);
 
 -- ---------------------------------------------------------------------
 --  6. NOTIFICHE E PROVVEDIMENTI
@@ -214,7 +214,7 @@ CREATE TABLE notifica (
     creata_il      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_notif_utente FOREIGN KEY (id_utente) REFERENCES utente(id_utente) ON DELETE CASCADE,
     INDEX idx_notif_utente (id_utente, letta, creata_il)
-) ENGINE=InnoDB;
+);
 
 -- Provvedimenti del gestore verso un utente: motivati e reversibili.
 -- Una sospensione account va registrata qui E in utente.stato.
@@ -228,7 +228,7 @@ CREATE TABLE provvedimento (
     revocato_il      DATETIME NULL,                      -- NULL = in vigore
     CONSTRAINT fk_prov_utente  FOREIGN KEY (id_utente)  REFERENCES utente(id_utente) ON DELETE CASCADE,
     CONSTRAINT fk_prov_gestore FOREIGN KEY (id_gestore) REFERENCES utente(id_utente)
-) ENGINE=InnoDB;
+);
 
 -- ---------------------------------------------------------------------
 --  7. VISTE DI SUPPORTO
