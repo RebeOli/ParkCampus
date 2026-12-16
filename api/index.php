@@ -4,6 +4,9 @@ error_reporting(E_ALL);
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../helpers/ResponseHelper.php';
 
+require_once __DIR__ . '/../repositories/ZoneRepository.php';
+require_once __DIR__ . '/../controllers/ZoneController.php';
+
 try {
     $method = $_SERVER['REQUEST_METHOD'];
     $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
