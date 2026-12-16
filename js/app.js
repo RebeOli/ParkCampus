@@ -1,0 +1,1 @@
+//Creazione istanza Vue, registrazione router e mount
