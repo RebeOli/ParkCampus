@@ -1,11 +1,8 @@
 <?php
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/../helpers/ResponseHelper.php';
-//da modificare
-require_once __DIR__ . '/../repositories/ArticleRepository.php';
-require_once __DIR__ . '/../repositories/CategoryRepository.php';
-require_once __DIR__ . '/../controllers/ArticleController.php';
-require_once __DIR__ . '/../controllers/CategoryController.php';
 
 try {
     $method = $_SERVER['REQUEST_METHOD'];
@@ -19,45 +16,6 @@ try {
     $resource = trim(substr($path, strlen($base)), '/');
     if ($resource === 'index.php') {
         $resource = '';
-    }
-
-    if ($resource === 'categorie') {
-        if ($method !== 'GET') {
-            header('Allow: GET');
-            ResponseHelper::error('Metodo non consentito', 405);
-        } else {
-            (new CategoryController(new CategoryRepository($db)))->index();
-        }
-        exit;
-    }
-
-    if ($resource === 'articoli' || preg_match('#^articoli/([^/]+)$#', $resource, $matches)) {
-        $controller = new ArticleController(new ArticleRepository($db));
-        $id = null;
-        if ($resource !== 'articoli') {
-            if (!ctype_digit($matches[1]) || (int)$matches[1] < 1) {
-                ResponseHelper::error('ID articolo non valido', 400);
-                exit;
-            }
-            $id = (int)$matches[1];
-        }
-        if ($id === null) {
-            if ($method === 'GET') $controller->index();
-            elseif ($method === 'POST') $controller->store();
-            else {
-                header('Allow: GET, POST');
-                ResponseHelper::error('Metodo non consentito', 405);
-            }
-        } else {
-            if ($method === 'GET') $controller->show($id);
-            elseif ($method === 'PUT') $controller->update($id);
-            elseif ($method === 'DELETE') $controller->destroy($id);
-            else {
-                header('Allow: GET, PUT, DELETE');
-                ResponseHelper::error('Metodo non consentito', 405);
-            }
-        }
-        exit;
     }
 
     ResponseHelper::error('Endpoint non trovato', 404);
