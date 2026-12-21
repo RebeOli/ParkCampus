@@ -8,7 +8,7 @@ class ZoneRepository {
 
     public function getAll() {
         $sql = 'SELECT * FROM zona ORDER BY id_zona';
-        $result = $this->db->query($sql)
+        $result = $this->db->query($sql);
         return $result->fetch_all(MYSQLI_ASSOC);
     }
 
