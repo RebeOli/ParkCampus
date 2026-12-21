@@ -1,2 +1,33 @@
-<!-- to do--
- pagina unica con tailind v4, Vue 3 e Vue>
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog di Tecnologie Web</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/vue-router@4/dist/vue-router.global.js"></script>
+    <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+<div id="app">
+    <header><h1>Blog di Tecnologie Web</h1></header>
+    <nav aria-label="Navigazione principale">
+        <ul>
+            <li><router-link to="/">Home</router-link></li>
+            <li><router-link to="/archivio">Archivio</router-link></li>
+            <li><router-link to="/contatti">Contatti</router-link></li>
+            <li v-if="!auth.utente"><router-link to="/login">Login</router-link></li>
+            <li v-if="auth.utente"><router-link to="/gestione">I miei articoli</router-link></li>
+            <li v-if="auth.utente"><a href="#/" @click.prevent="esci">Logout ({{ auth.utente.nome }})</a></li>
+        </ul>
+    </nav>
+    <p v-if="errore" class="errore">{{ errore }}</p>
+    <div class="layout">
+        <main><router-view></router-view></main>
+        <sidebar></sidebar>
+    </div>
+    <footer><p>Tecnologie Web - A.A. 2026/2027</p></footer>
+</div>
+</body>
+</html>
