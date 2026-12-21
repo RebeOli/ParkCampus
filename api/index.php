@@ -21,6 +21,16 @@ try {
         $resource = '';
     }
 
+    if ($resource === 'zone') {
+        if ($method !== 'GET') {
+            header('Allow: GET');
+            ResponseHelper::error('Metodo non consentito', 405);
+        } else {
+            (new ZoneController(new ZoneRepository($db)))->index();
+        }
+        exit;
+    }
+
     ResponseHelper::error('Endpoint non trovato', 404);
 } catch (mysqli_sql_exception $e) {
     // Gli errori di vincolo sono tipicamente dovuti a ID autore/categoria inesistenti.
