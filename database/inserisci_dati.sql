@@ -6,6 +6,7 @@
 INSERT INTO localita (nome, provincia) VALUES
  ('Cesena','FC'), ('Forlì','FC'), ('Faenza','RA'), ('Rimini','RN'), ('Ravenna','RA');
 
+-- Password di tutti gli utenti di prova: password
 INSERT INTO utente (nome, cognome, email, password_hash, ruolo, corso_studio, id_localita) VALUES
  ('Giacomo','Rossi','giacomo.rossi@studio.unibo.it','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','studente','Ingegneria e Scienze Informatiche',1),
  ('Giulio','Bianchi','giulio.bianchi@studio.unibo.it','$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi','studente','Ingegneria Biomedica',2),

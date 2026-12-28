@@ -1,4 +1,5 @@
 <?php
+session_start();
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 require_once __DIR__ . '/../config/db.php';
@@ -6,7 +7,8 @@ require_once __DIR__ . '/../helpers/ResponseHelper.php';
 
 require_once __DIR__ . '/../repositories/ZoneRepository.php';
 require_once __DIR__ . '/../controllers/ZoneController.php';
-
+require_once __DIR__ . '/../repositories/UtenteRepository.php';
+require_once __DIR__ . '/../controllers/AuthController.php';
 try {
     $method = $_SERVER['REQUEST_METHOD'];
     $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
@@ -27,6 +29,17 @@ try {
             ResponseHelper::error('Metodo non consentito', 405);
         } else {
             (new ZoneController(new ZoneRepository($db)))->index();
+        }
+        exit;
+    }
+    if ($resource === 'login' || $resource === 'sessione' || $resource === 'logout') {
+        $auth = new AuthController(new UtenteRepository($db));
+
+        if ($resource === 'login' && $method === 'POST')        $auth->login();
+        elseif ($resource === 'sessione' && $method === 'GET')  $auth->sessione();
+        elseif ($resource === 'logout' && $method === 'POST')   $auth->logout();
+        else {
+            ResponseHelper::error('Metodo non consentito', 405);
         }
         exit;
     }
