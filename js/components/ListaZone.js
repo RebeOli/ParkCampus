@@ -1,26 +1,31 @@
-export const Zone = {
-    props: { zone: { type: Array, required: true } },
+// Per ogni livello: il testo e le classi Tailwind dei colori
+const STATI = {
+    libera:      { testo: 'Libera',         classi: 'bg-green-100 text-green-800' },
+    quasi_piena: { testo: 'Quasi piena',    classi: 'bg-amber-100 text-amber-800' },
+    piena:       { testo: 'Piena',          classi: 'bg-red-100 text-red-800' },
+    nessun_dato: { testo: 'Nessun dato',    classi: 'bg-gray-100 text-gray-700' },
+    chiusa:      { testo: 'Chiusa',         classi: 'bg-gray-100 text-gray-700' }
+};
+
+export const ListaZone = {
+    props: {
+        zone: { type: Array, required: true }
+    },
     methods: {
-        riassunto(testo) {
-            return testo.length > 160 ? testo.slice(0, 160) + "..." : testo;
+        stato(livello) {
+            return STATI[livello];
         }
     },
     template: `
-        <div class="zone">
-            <article v-for="articolo in articoli" :key="articolo.id">
-                <img :src="articolo.immagine" alt="">
-                <h3>{{ articolo.titolo }}</h3>
-                <p>{{ articolo.data }} {{ articolo.autore }}</p>
-                <p>{{ riassunto(articolo.testo) }}</p>
-                <p v-if="articolo.categorie?.length" class="categorie">
-                    Categorie:
-                    <router-link v-for="categoria in articolo.categorie"
-                        :key="categoria" :to="'/categoria/' + categoria">
-                        {{ categoria }}
-                    </router-link>
+        <ul class="grid grid-cols-2 gap-3">
+            <li v-for="zona in zone" :key="zona.id"
+                class="p-4 rounded-xl"
+                :class="stato(zona.livello).classi">
+                <h3 class="text-lg font-bold">{{ zona.nome }}</h3>
+                <p class="mt-2 flex items-center gap-1 font-bold">
+                    {{ stato(zona.livello).testo }}
                 </p>
-                <router-link :to="'/articolo/' + articolo.id">Leggi tutto</router-link>
-            </article>
-        </div>
+            </li>
+        </ul>
     `
 };

@@ -12,18 +12,32 @@ export async function richiestaAPI(path, options = {}) {
 export function jsonOptions(method, dati) {
     return { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati) };
 }
+
 // Adapter: mantiene il contratto dei componenti Vue del laboratorio precedente.
-/*export function adattaZone(a) {
-    return { id: Number(a.idarticolo), titolo: a.titoloarticolo, testo: a.testoarticolo,
-        anteprima: a.anteprimaarticolo, data: new Date(a.dataarticolo + 'T12:00:00').toLocaleDateString('it-IT', {day:'numeric', month:'long', year:'numeric'}),
-        dataISO: a.dataarticolo, immagine: './img/' + encodeURIComponent(a.imgarticolo), nomeImmagine: a.imgarticolo,
-        autore: a.nomeautore, idautore: Number(a.idautore), categorie: a.categorie ? a.categorie.split(', ') : [],
-        idcategorie: a.idcategorie ? a.idcategorie.split(',').map(Number) : [] };
-}*/
+export function adattaZone(z) {
+    // l'indice arriva come testo ("1.19") oppure null se non ci sono segnalazioni recenti
+    const indice = z.indice_affollamento === null ? null : Number(z.indice_affollamento);
+
+    // soglie scritte nei commenti del database
+    let livello;
+    if (z.stato === 'chiusa')  livello = 'chiusa';        // la chiusura vale prima di tutto
+    else if (indice === null)  livello = 'nessun_dato';
+    else if (indice < 0.5)     livello = 'libera';
+    else if (indice <= 1.5)    livello = 'quasi_piena';
+    else                       livello = 'piena';
+
+    return { 
+        id: Number(z.id_zone), 
+        nome: z.nome, 
+        livello: livello,
+        ultimaSegnalazione: z.ultima_segnalazione, 
+        autoInUscita: Number(z.auto_in_uscita)
+    };
+}
 
 export async function caricaZone() {
-    return (await richiestaAPI('zone'));
-    //.map(adattaZone); 
+    return (await richiestaAPI('zone'))
+    .map(adattaZone); 
 }
 
 export const modifiche = Vue.ref(0);
