@@ -1,17 +1,16 @@
-import { ultimiArticoli } from "../data.js";
-import { ListaArticoli } from "../components/ListaArticoli.js";
+import { caricaZone } from "../data.js";
+import { ListaZone } from '../components/ListaZone.js';
 
 export const Home = {
-    components: { ListaArticoli },
-    data() { return { articoli: [], caricamento: true, errore: null }; },
+    components: { ListaZone },
+    data() { return { zone: [], caricamento: true, errore: null }; },
     async mounted() {
-        try { this.articoli = await ultimiArticoli(2); }
+        try { this.zone = await caricaZone(); }
         catch (e) { console.error(e); this.errore = "Impossibile caricare i dati. Riprova più tardi."; }
         finally { this.caricamento = false; }
     },
-    template: `<h2>Ultimi articoli</h2>
-        <p v-if="caricamento" class="stato">Caricamento articoli...</p>
+    template: `<h2>Zone</h2>
+        <p v-if="caricamento" class="stato">Caricamento zone...</p>
         <p v-else-if="errore" class="errore-caricamento">{{ errore }}</p>
-        <p v-else-if="!articoli.length" class="stato">Nessun articolo disponibile.</p>
-        <lista-articoli v-else :articoli="articoli" />`
+        <lista-zone v-else :zone="zone" />`
 };
